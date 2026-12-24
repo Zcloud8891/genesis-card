@@ -546,3 +546,16 @@ blockquote p { margin: 0; }
 
 .claim { min-height: 48px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 5; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
 .claim-cta { width: min(320px, 86vw); margin: 22px auto 0; font-size: 17px; padding: 14px 16px; }
+
+/* Mobile layout fix (Dec 24): stack header, card, button and fine print without overlap; scroll if the screen is short (e.g. X in-app browser). */
+@media (max-width: 899px) {
+  body { height: auto; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; }
+  .stage-wrap { flex: 0 0 auto; grid-template-rows: auto auto auto; gap: 10px; }
+  .stage { height: auto; padding: 14px 0 18px; }
+  .card { width: max(210px, min(80vw, 318px, calc((100dvh - 330px) * 750 / 1120))); }
+  .claim-cta { margin: 4px auto 0; }
+  .footer { margin-top: 10px; }
+}
+@media (max-height: 740px) and (max-width: 899px) {
+  .card { width: max(210px, min(70vw, 270px, calc((100dvh - 330px) * 750 / 1120))); }
+}
