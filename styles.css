@@ -543,3 +543,6 @@ blockquote p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .shimmer { animation: none; color: var(--gold); background: none; }
 }
+
+.claim { min-height: 48px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 5; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.claim-cta { width: min(320px, 86vw); margin: 22px auto 0; font-size: 17px; padding: 14px 16px; }

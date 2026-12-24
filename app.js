@@ -470,6 +470,17 @@
     e.stopPropagation();
   });
 
+  const REF = "https://grok.com/refer/bot?code=H3K54K4WV6T6";
+  const claimInCard = document.getElementById("claimBtn");
+  if (claimInCard) {
+    claimInCard.addEventListener("pointerdown", (e) => { e.stopPropagation(); });
+    claimInCard.addEventListener("pointerup", (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      window.open(REF, "_blank", "noopener");
+    });
+    claimInCard.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); });
+  }
   card.addEventListener("pointerdown", onPointerDown);
   card.addEventListener("pointermove", onPointerMove);
   card.addEventListener("pointerup", onPointerUp);
