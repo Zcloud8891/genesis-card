@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="GENESIS No. 002, an interactive collectible card from Two Cent Philosophy. Drag to turn it. Tap to flip it.">
+  <meta property="og:title" content="GENESIS No. 002 · Two Cent Philosophy">
+  <meta property="og:description" content="An interactive collectible card. Drag to turn it, tap to flip it, and claim your Grok Bot.">
+  <meta property="og:image" content="og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GENESIS No. 002 · Two Cent Philosophy">
+  <meta name="twitter:description" content="An interactive collectible card. Drag to turn it, tap to flip it, and claim your Grok Bot.">
+  <meta name="twitter:image" content="og.jpg">
+  <title>GENESIS No. 002 · Two Cent Philosophy</title>
+  <link rel="icon" href="assets/favicon.jpg" type="image/jpeg">
+  <link rel="preload" href="assets/card-front.jpg" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="void-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-kicker">Two Cent Philosophy</span>
+      <strong>GENESIS · No. 002</strong>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="muteBtn" aria-pressed="false" aria-label="Mute music">Mute</button>
+      <button type="button" class="icon-btn" id="shareBtn" aria-label="Share this card">Share</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <section class="intro">
+      <p class="eyebrow">Collectible card · Dojo Studios</p>
+      <h1>Turn it over.<br>The hours are the point.</h1>
+      <p class="lede">A real card in your hand. Drag to spin, tap to flip, tilt the phone. Something is hidden.</p>
+      <dl class="meta">
+        <div><dt>Edition</dt><dd>GENESIS No. 002</dd></div>
+        <div><dt>Class</dt><dd>Bot</dd></div>
+        <div><dt>Serial</dt><dd class="shimmer">GEN-002</dd></div>
+      </dl>
+      <p class="hint" id="hint">Drag to turn · Tap to flip · Tilt to catch the foil</p>
+      <p class="eggs" id="eggCount" aria-live="polite">eggs found 0/6</p>
+      <p class="toast" id="toast" hidden></p>
+    </section>
+
+    <div class="stage" id="stage">
+      <div class="halo" id="halo" aria-hidden="true"></div>
+      <div class="card-shadow" id="cardShadow" aria-hidden="true"></div>
+      <div class="card" id="card" tabindex="0" role="img" aria-label="GENESIS No. 002 collectible card. Tap to flip, drag to turn.">
+        <div class="card-inner" id="cardInner">
+          <div class="edge edge-left" aria-hidden="true"></div>
+          <div class="edge edge-right" aria-hidden="true"></div>
+          <div class="edge edge-top" aria-hidden="true"></div>
+          <div class="edge edge-bottom" aria-hidden="true"></div>
+
+          <div class="face front" id="frontFace">
+            <img class="art" src="assets/card-front.jpg" alt="GENESIS No. 002 front: a faceless hooded figure holding two gold coins, with a cyan bot sigil." width="750" height="1120" draggable="false">
+            <div class="foil" aria-hidden="true"></div>
+            <div class="glare" aria-hidden="true"></div>
+            <div class="grain" aria-hidden="true"></div>
+            <button type="button" class="coin-hit" id="coinA" aria-label="Left coin" style="left:46.1%;top:63.3%"></button>
+            <button type="button" class="coin-hit" id="coinB" aria-label="Right coin" style="left:54.7%;top:61.9%"></button>
+            <div class="gold-stamp" id="goldStamp" hidden>GOLDEN PROOF</div>
+            <div class="underhood" id="underhood" hidden>
+              <span>Under the hood</span>
+              <strong>The hours you kept are the ones that counted.</strong>
+            </div>
+          </div>
+
+          <div class="face back" id="backFace">
+            <div class="back-frame">
+              <p class="back-kicker">Two Cent Philosophy</p>
+              <h2>GENESIS · No. 002</h2>
+              <p class="rarity shimmer">Genesis holo · Bot class</p>
+              <dl class="stats">
+                <div><dt>Edition</dt><dd>GENESIS No. 002</dd></div>
+                <div><dt>Class</dt><dd>Bot</dd></div>
+                <div class="wide"><dt>Ability</dt><dd>Gives you back your hours</dd></div>
+              </dl>
+              <blockquote>
+                <p>Money can be earned twice. An hour cannot. Keep the ones that are yours.</p>
+              </blockquote>
+              <p class="mint">Mint ID · 0x7F3A9C21TCP002</p>
+              <a class="claim" id="claimBtn" href="https://grok.com/refer/bot?code=H3K54K4WV6T6" target="_blank" rel="noopener noreferrer">Claim your Grok Bot</a>
+              <p class="back-note">Collectible card, not a crypto asset.</p>
+            </div>
+            <div class="foil foil-back" aria-hidden="true"></div>
+            <div class="glare" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="coin-layer" id="coinLayer" aria-hidden="true"></div>
+
+  <footer class="footer">
+    <p>A collectible card, not a crypto asset. No wallet, no mint, no payment.</p>
+    <p>Call Bella, our AI assistant, at <a href="tel:+15418330643">541-833-0643</a></p>
+  </footer>
+
+  <audio id="theme" src="assets/card-theme.mp3" loop preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
