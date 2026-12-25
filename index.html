@@ -24,7 +24,7 @@
   <title>GENESIS No. 002 · Two Cent Philosophy</title>
   <link rel="icon" href="assets/favicon.jpg" type="image/jpeg">
   <link rel="preload" href="assets/card-front.jpg" as="image">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=parity1">
 </head>
 <body>
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -53,6 +53,7 @@
         <div><dt>Serial</dt><dd class="shimmer">GEN-002</dd></div>
       </dl>
       <p class="hint" id="hint">Drag to turn · Tap to flip · Tilt to catch the foil</p>
+      <button type="button" class="tilt-btn" id="tiltBtn" hidden>Tap to enable tilt</button>
       <p class="eggs" id="eggCount" aria-live="polite">eggs found 0/6</p>
       <p class="toast" id="toast" hidden></p>
     </section>
@@ -115,6 +116,6 @@
   </footer>
 
   <audio id="theme" src="assets/card-theme.mp3" loop preload="auto"></audio>
-  <script src="app.js"></script>
+  <script src="app.js?v=parity1"></script>
 </body>
 </html>

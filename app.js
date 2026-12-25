@@ -172,10 +172,41 @@
     return Math.round(ry / 180) * 180;
   }
 
+
+  function fitCardToViewport() {
+    if (window.innerWidth > 899) {
+      card.style.width = "";
+      return;
+    }
+    const top = card.getBoundingClientRect().top + window.scrollY;
+    const reserve = 62;
+    const availH = Math.max(180, window.innerHeight - top - reserve);
+    const byHeight = availH * (750 / 1120);
+    const byWidth = Math.min(window.innerWidth * 0.86, 330);
+    const width = Math.max(176, Math.min(byWidth, byHeight));
+    card.style.width = width.toFixed(1) + "px";
+    syncCardSize();
+  }
+
   function syncCardSize() {
     const rect = card.getBoundingClientRect();
     card.style.setProperty("--card-w", `${rect.width}px`);
     card.style.setProperty("--card-h", `${rect.height}px`);
+  }
+
+
+  const frontFace = document.getElementById("frontFace");
+  const backFace = document.getElementById("backFace");
+
+  // WebKit can ignore backface-visibility and paint the reverse of the back
+  // on top of the front. Hide whichever face is turned away.
+  function syncFaces(ry) {
+    const norm = ((ry % 360) + 360) % 360;
+    const frontFacing = norm < 90 || norm > 270;
+    frontFace.style.visibility = frontFacing ? "visible" : "hidden";
+    backFace.style.visibility = frontFacing ? "hidden" : "visible";
+    frontFace.style.pointerEvents = frontFacing ? "auto" : "none";
+    backFace.style.pointerEvents = frontFacing ? "none" : "auto";
   }
 
   function applyTransform() {
@@ -183,6 +214,7 @@
     const ry = state.ry + state.tiltY;
     inner.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
     inner.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+    syncFaces(ry);
     const px = 0.5 + Math.sin(ry * Math.PI / 180) * 0.45;
     const py = 0.5 + Math.sin(rx * Math.PI / 180) * 0.35;
     document.documentElement.style.setProperty("--px", px.toFixed(3));
@@ -362,18 +394,62 @@
     }
   }
 
-  async function requestMotion() {
+  let motionAsked = false;
+  const tiltBtn = document.getElementById("tiltBtn");
+
+
+  function isIOS() {
+    const ua = navigator.userAgent || "";
+    return /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function needsMotionPermission() {
     const DOE = window.DeviceOrientationEvent;
+    const DME = window.DeviceMotionEvent;
+    return !!((DOE && typeof DOE.requestPermission === "function") || (DME && typeof DME.requestPermission === "function"));
+  }
+
+  function showTiltPrompt(show) {
+    if (!tiltBtn) return;
+    tiltBtn.hidden = !show;
+  }
+
+  async function requestMotion() {
+    if (motionAsked) return;
+    const DOE = window.DeviceOrientationEvent;
+    const DME = window.DeviceMotionEvent;
+    let granted = true;
     if (DOE && typeof DOE.requestPermission === "function") {
+      motionAsked = true;
       try {
         const res = await DOE.requestPermission();
-        if (res === "granted") hint.textContent = "Tilt the phone. The foil follows.";
-      } catch (err) {}
+        granted = res === "granted";
+        if (granted) hint.textContent = "Tilt the phone. The foil follows.";
+      } catch (err) {
+        granted = false;
+        motionAsked = false;
+      }
     }
-    const DME = window.DeviceMotionEvent;
     if (DME && typeof DME.requestPermission === "function") {
-      try { await DME.requestPermission(); } catch (err) {}
+      motionAsked = true;
+      try {
+        const res = await DME.requestPermission();
+        if (res !== "granted") granted = false;
+      } catch (err) {
+        granted = false;
+      }
     }
+    if (isIOS() && needsMotionPermission()) showTiltPrompt(!granted);
+  }
+
+  if (isIOS() && needsMotionPermission()) showTiltPrompt(true);
+  if (tiltBtn) {
+    tiltBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      motionAsked = false;
+      startMusic();
+      requestMotion();
+    });
   }
 
   function onOrient(e) {
@@ -539,8 +615,9 @@
   };
 
   drawStars();
-  syncCardSize();
-  window.addEventListener("resize", syncCardSize);
+  fitCardToViewport();
+  window.addEventListener("resize", fitCardToViewport);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fitCardToViewport);
   applyTransform();
   requestAnimationFrame(tick);
 })();

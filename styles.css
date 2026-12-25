@@ -577,3 +577,94 @@ blockquote p { margin: 0; }
   .back-note { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) { .claim-top { animation: none; } }
+
+/* iOS/Android parity in X's in-app browser (Dec 24). */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.card, .stage, .card * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.card, .stage {
+  touch-action: none;
+}
+.face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.tilt-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px auto 0;
+  border: 1px solid rgba(92, 225, 255, 0.55);
+  background: rgba(12, 35, 64, 0.8);
+  color: var(--cyan);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: 600 12px/1 Inter, sans-serif;
+  letter-spacing: 0.04em;
+}
+.tilt-btn[hidden] { display: none !important; }
+
+@media (max-width: 899px) {
+  body {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    padding-top: calc(8px + env(safe-area-inset-top));
+    padding-bottom: 2px;
+  }
+  .claim-top {
+    margin-top: 2px;
+    margin-bottom: 4px;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+  .intro h1 { font-size: 22px; }
+  .eyebrow { margin-bottom: 2px; }
+  .hint, .eggs { margin: 2px 0; }
+  .stage { padding: 6px 0 8px; }
+  .stage-wrap { gap: 6px; }
+  .card {
+    width: min(86vw, 330px, calc((100dvh - 292px) * 750 / 1120));
+    container-type: inline-size;
+  }
+  .back-frame {
+    overflow: hidden;
+    padding: 4.2cqw 4cqw 3.4cqw;
+    gap: 1.6cqw;
+    border-width: 6px;
+  }
+  .back-kicker { font-size: clamp(8px, 3.4cqw, 11px); }
+  .back h2 {
+    font-size: clamp(13px, 7.2cqw, 22px);
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .rarity { font-size: clamp(8px, 3.5cqw, 12px); }
+  .stats { gap: 1.5cqw; }
+  .stats div { padding: 1.6cqw 2cqw; }
+  .stats dt { font-size: clamp(7px, 2.8cqw, 10px); }
+  .stats dd { font-size: clamp(9px, 4.1cqw, 14px); }
+  blockquote {
+    font-size: clamp(9px, 4.2cqw, 14px);
+    line-height: 1.3;
+    padding: 1.4cqw 1.6cqw 1.4cqw 2.2cqw;
+  }
+  .mint { font-size: clamp(8px, 3.2cqw, 11px); }
+  .back .claim {
+    min-height: 0;
+    padding: 2.4cqw 2cqw;
+    font-size: clamp(11px, 4.6cqw, 16px);
+  }
+  .back-note { font-size: clamp(7px, 2.8cqw, 10px); }
+}
